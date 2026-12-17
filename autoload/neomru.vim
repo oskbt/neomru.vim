@@ -159,7 +159,7 @@ function! s:mru.save(...) abort
     let self.candidates = self.candidates[: self.limit - 1]
   endif
 
-  if get(opts, 'event') ==# 'VimLeavePre'
+  if get(opts, 'event', '') ==# 'VimLeavePre'
     call self.validate()
   endif
 
